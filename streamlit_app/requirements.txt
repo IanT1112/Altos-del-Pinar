@@ -1,0 +1,10 @@
+# Dependencias ligeras para Streamlit Community Cloud (usa este archivo por estar junto a app.py).
+# Sin sentence-transformers: PyTorch excede lo razonable para el plan gratuito.
+streamlit>=1.40
+sqlalchemy>=2.0
+pydantic>=2.7
+pydantic-settings>=2.3
+pypdf>=4.0
+chromadb>=0.5.5
+openai>=1.40
+tzdata>=2024.1

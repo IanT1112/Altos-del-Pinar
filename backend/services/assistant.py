@@ -10,9 +10,9 @@ from backend.rag.retriever import Retriever
 
 
 class Assistant:
-    def __init__(self, cfg: Settings, db: Database):
+    def __init__(self, cfg: Settings, db: Database, retriever: Retriever | None = None):
         self.cfg, self.db = cfg, db
-        self.retriever = Retriever(cfg)
+        self.retriever = retriever or Retriever(cfg)
         cliente = crear_cliente(cfg)
         self.modos = {
             "rag": RagRecommender(cfg, self.retriever, cliente),

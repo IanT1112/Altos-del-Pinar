@@ -3,6 +3,8 @@
 Sistema de seguimiento comercial y reservas para el caso «Dos clientes solicitan la misma cita».
 Autor: Ian Tapia Bravo. Construido con Python y Claude Code. Todos los datos y envíos son simulados.
 
+Resumen para el evaluador: [ENTREGA.md](ENTREGA.md).
+
 ## Cómo ejecutarlo
 
 Requiere Python 3.11 o superior, unos 2 GB libres e internet en la primera ejecución. En PowerShell, desde esta carpeta:
@@ -23,6 +25,16 @@ La API se puede probar en http://127.0.0.1:8000/docs. El tablero se actualiza ca
 
 La primera consulta al asistente descarga el modelo multilingüe (unos 470 MB). Si no se puede descargar,
 se usa una búsqueda por palabras y la respuesta lo indica en `embedding: hashing`.
+
+## Versión en Streamlit
+
+```powershell
+.venv\Scripts\python -m streamlit run streamlit_app\app.py
+```
+
+Usa los mismos servicios que la API, con una base temporal por visitante y sin LLM. Para publicarla en Streamlit
+Community Cloud, indica `streamlit_app/app.py` como archivo principal. Allí se instalan las dependencias ligeras de
+`streamlit_app/requirements.txt` y el asistente busca por palabras, no por significado.
 
 ## Cómo repetir las pruebas
 
