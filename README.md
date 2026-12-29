@@ -3,6 +3,8 @@
 Sistema de seguimiento comercial y reservas para el caso «Dos clientes solicitan la misma cita».
 Autor: Ian Tapia Bravo. Construido con Python y Claude Code. Todos los datos y envíos son simulados.
 
+**Aplicación en línea:** https://altos-del-pinar-jerauah8uke9npfwqgeltt.streamlit.app/
+
 Resumen para el evaluador: [ENTREGA.md](ENTREGA.md).
 
 ## Cómo ejecutarlo
@@ -77,6 +79,13 @@ Un cambio de ruta también detiene los pasos pendientes de la ruta anterior.
 
 Sin LLM, el RAG muestra los fragmentos y sus fuentes. Para activarlo, copia `.env.example` como `.env`, completa
 `OPENAI_API_KEY` y pon `PINAR_LLM_ENABLED=true`. Tener la clave en el entorno no basta: así se evitan costos accidentales.
+
+## Qué probé yo
+
+- Importé el CSV del caso desde el tablero local.
+- Publiqué la aplicación en Streamlit Community Cloud.
+
+Claude Code ejecutó las 48 pruebas automatizadas y la reproducción completa del caso.
 
 ## Mis decisiones y los problemas que tuve
 

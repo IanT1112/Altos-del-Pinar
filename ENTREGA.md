@@ -2,6 +2,10 @@
 
 **Ian Tapia Bravo · Altos del Pinar · 29/12/2026**
 
+**Aplicación en línea:** https://altos-del-pinar-jerauah8uke9npfwqgeltt.streamlit.app/
+
+**Código:** https://github.com/IanT1112/Altos-del-Pinar
+
 **Herramientas:** Claude Code para construirlo; Python, SQLite, FastAPI y Streamlit para ejecutarlo. No se usó n8n.
 
 ## Rutas y responsables
@@ -41,6 +45,13 @@ py -m venv .venv
 **Para repetir el reto en el tablero:** abre **Reto X01/X02** y pulsa el botón 1, el 2 dos veces y el 3.
 X01 queda a las 10:00, la repetición de X02 no crea otra solicitud y X02 queda a las 11:00.
 Para empezar otra vez, pulsa **Reiniciar demostración** en el tablero.
+
+## Qué probé yo
+
+- Importé el CSV del caso desde el tablero local.
+- Publiqué la aplicación en Streamlit Community Cloud.
+
+Claude Code ejecutó las 48 pruebas automatizadas y la reproducción completa del caso.
 
 ## Mis decisiones y los problemas que tuve
 
