@@ -42,7 +42,15 @@ py -m venv .venv
 X01 queda a las 10:00, la repetición de X02 no crea otra solicitud y X02 queda a las 11:00.
 Para empezar otra vez, pulsa **Reiniciar demostración** en el tablero.
 
-## Dificultad resuelta
+## Mis decisiones y los problemas que tuve
+
+- **Sin acceso a n8n:** no pude usarlo, así que trabajé la automatización en código. Con n8n me habría ahorrado trabajo.
+- **Claude Code:** lo elegí porque era la herramienta a la que sí tenía acceso.
+- **Diagramas BPMN:** los usé para que la automatización se entienda mejor.
+- **RAG:** lo incluí para consultar y entender mejor la información del proyecto.
+- **Agente de IA:** lo incluí para obtener mejores respuestas, ya que también consulta el estado de cada lead.
+
+## Dificultad técnica resuelta
 
 Dos solicitudes simultáneas podían ver libre el mismo horario. Ahora la base de datos admite una sola reserva por horario,
 así que solo una gana. Se comprueba con 12 solicitudes a la vez.

@@ -78,7 +78,15 @@ Un cambio de ruta también detiene los pasos pendientes de la ruta anterior.
 Sin LLM, el RAG muestra los fragmentos y sus fuentes. Para activarlo, copia `.env.example` como `.env`, completa
 `OPENAI_API_KEY` y pon `PINAR_LLM_ENABLED=true`. Tener la clave en el entorno no basta: así se evitan costos accidentales.
 
-## Dificultad resuelta
+## Mis decisiones y los problemas que tuve
+
+- **Sin acceso a n8n:** no pude usarlo, así que trabajé la automatización en código. Con n8n me habría ahorrado trabajo.
+- **Claude Code:** lo elegí porque era la herramienta a la que sí tenía acceso.
+- **Diagramas BPMN:** los usé para que la automatización se entienda mejor.
+- **RAG:** lo incluí para consultar y entender mejor la información del proyecto.
+- **Agente de IA:** lo incluí para obtener mejores respuestas, ya que también consulta el estado de cada lead.
+
+## Dificultad técnica resuelta
 
 Si primero se consulta la disponibilidad y después se guarda, dos solicitudes simultáneas pueden ver libre el mismo horario.
 Se resolvió con una restricción única por horario: la base de datos acepta una sola inserción. Se prueba con 12 solicitudes a la vez.
