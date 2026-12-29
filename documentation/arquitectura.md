@@ -3,18 +3,20 @@
 ```mermaid
 flowchart LR
   UI[Frontend HTML] --> API[backend/api]
+  ST[Tablero Streamlit] --> SV
+  ST --> SEL
   API --> SV[backend/services]
   API --> SEL[Selector RAG / agente]
   SV --> DB[(SQLite)]
   SEL --> RAG[backend/rag]
   SEL --> AG[backend/agents]
-  AG -- solo lectura --> DB
+  AG --> DB
   AG --> RET[Recuperador]
   RAG --> RET
   RET --> CH[(ChromaDB)]
+  RAG -.-> LLM[OpenAI opcional]
+  AG -.-> LLM
   DOC[data/documents] --> ING[Ingesta y embeddings] --> CH
-  RAG -. opcional .-> LLM[OpenAI]
-  AG -. opcional .-> LLM
 ```
 
 ## Decisiones
