@@ -1,0 +1,166 @@
+{
+  "importacion": {
+    "total": 5,
+    "resumen": {
+      "PROCESADO": 4,
+      "DUPLICADO": 1
+    },
+    "filas": [
+      {
+        "linea": 2,
+        "evento_id": "E08-01",
+        "resultado": "PROCESADO",
+        "detalle": "Oportunidad creada en ruta A con 10 pasos"
+      },
+      {
+        "linea": 3,
+        "evento_id": "E08-02",
+        "resultado": "PROCESADO",
+        "detalle": "Oportunidad creada en ruta B con 10 pasos"
+      },
+      {
+        "linea": 4,
+        "evento_id": "E08-03",
+        "resultado": "PROCESADO",
+        "detalle": "Oportunidad creada en ruta C con 10 pasos"
+      },
+      {
+        "linea": 5,
+        "evento_id": "E08-03",
+        "resultado": "DUPLICADO",
+        "detalle": "Ya procesado; sin efectos"
+      },
+      {
+        "linea": 6,
+        "evento_id": "E08-04",
+        "resultado": "PROCESADO",
+        "detalle": "Oportunidad pagada, sin seguimientos"
+      }
+    ]
+  },
+  "tablero": {
+    "indicadores": {
+      "oportunidades_activas": 3,
+      "oportunidades_pagadas": 1,
+      "acciones_pendientes": 30,
+      "envios_simulados": 0,
+      "duplicados_descartados": 1
+    },
+    "proxima_tarea_por_responsable": {
+      "Setter-1": {
+        "id": 1,
+        "lead": "E08-A",
+        "numero": 1,
+        "fecha": "2026-12-29 09:00:00",
+        "material": "Video: presentación",
+        "objetivo": "Retomar el contacto tras la llamada sin respuesta",
+        "estado": "PENDIENTE",
+        "tipo_accion": "ENVIO_SIMULADO"
+      },
+      "Closer-1": {
+        "id": 11,
+        "lead": "E08-B",
+        "numero": 1,
+        "fecha": "2026-12-29 09:15:00",
+        "material": "Video: resumen del Zoom",
+        "objetivo": "Mostrar comprensión por la inasistencia y ofrecer reprogramar",
+        "estado": "PENDIENTE",
+        "tipo_accion": "TAREA_MANUAL"
+      },
+      "Closer-2": {
+        "id": 21,
+        "lead": "E08-C",
+        "numero": 1,
+        "fecha": "2026-12-29 09:30:00",
+        "material": "Video: resumen del Zoom",
+        "objetivo": "Agradecer y resumir lo conversado",
+        "estado": "PENDIENTE",
+        "tipo_accion": "ENVIO_SIMULADO"
+      }
+    },
+    "oportunidades": [
+      {
+        "id": 1,
+        "lead": "E08-A",
+        "ruta": "A",
+        "estado": "ACTIVA",
+        "responsable": "Setter-1",
+        "pasos": {
+          "PENDIENTE": 10
+        },
+        "proximo": {
+          "id": 1,
+          "lead": "E08-A",
+          "numero": 1,
+          "fecha": "2026-12-29 09:00:00",
+          "material": "Video: presentación",
+          "objetivo": "Retomar el contacto tras la llamada sin respuesta",
+          "estado": "PENDIENTE",
+          "tipo_accion": "ENVIO_SIMULADO"
+        }
+      },
+      {
+        "id": 2,
+        "lead": "E08-B",
+        "ruta": "B",
+        "estado": "ACTIVA",
+        "responsable": "Closer-1",
+        "pasos": {
+          "PENDIENTE": 10
+        },
+        "proximo": {
+          "id": 11,
+          "lead": "E08-B",
+          "numero": 1,
+          "fecha": "2026-12-29 09:15:00",
+          "material": "Video: resumen del Zoom",
+          "objetivo": "Mostrar comprensión por la inasistencia y ofrecer reprogramar",
+          "estado": "PENDIENTE",
+          "tipo_accion": "TAREA_MANUAL"
+        }
+      },
+      {
+        "id": 3,
+        "lead": "E08-C",
+        "ruta": "C",
+        "estado": "ACTIVA",
+        "responsable": "Closer-2",
+        "pasos": {
+          "PENDIENTE": 10
+        },
+        "proximo": {
+          "id": 21,
+          "lead": "E08-C",
+          "numero": 1,
+          "fecha": "2026-12-29 09:30:00",
+          "material": "Video: resumen del Zoom",
+          "objetivo": "Agradecer y resumir lo conversado",
+          "estado": "PENDIENTE",
+          "tipo_accion": "ENVIO_SIMULADO"
+        }
+      },
+      {
+        "id": 4,
+        "lead": "E08-D",
+        "ruta": null,
+        "estado": "PAGADA",
+        "responsable": "Closer-2",
+        "pasos": {},
+        "proximo": null
+      }
+    ],
+    "agenda": [
+      {
+        "closer": "Closer-1",
+        "inicio": "2026-12-30T10:00:00",
+        "reservado_por": null
+      },
+      {
+        "closer": "Closer-1",
+        "inicio": "2026-12-30T11:00:00",
+        "reservado_por": null
+      }
+    ],
+    "solicitudes": []
+  }
+}

@@ -1,0 +1,31 @@
+﻿lead,numero,programado_para,responsable,ruta,material,tipo_contenido,etiqueta,objetivo,tipo_accion,estado
+E08-A,1,2026-12-29 09:00:00,Setter-1,A,Video: presentación,video,presentación,Retomar el contacto tras la llamada sin respuesta,ENVIO_SIMULADO,PENDIENTE
+E08-B,1,2026-12-29 09:15:00,Closer-1,B,Video: resumen del Zoom,video,resumen del Zoom,Mostrar comprensión por la inasistencia y ofrecer reprogramar,TAREA_MANUAL,PENDIENTE
+E08-C,1,2026-12-29 09:30:00,Closer-2,C,Video: resumen del Zoom,video,resumen del Zoom,Agradecer y resumir lo conversado,ENVIO_SIMULADO,PENDIENTE
+E08-A,2,2026-12-30 09:00:00,Setter-1,A,Foto: entorno,foto,entorno,Recordar qué motivó su interés,ENVIO_SIMULADO,PENDIENTE
+E08-B,2,2026-12-30 09:15:00,Closer-1,B,Foto: entorno,foto,entorno,Recuperar el interés previo al Zoom,TAREA_MANUAL,PENDIENTE
+E08-C,2,2026-12-30 09:30:00,Closer-2,C,Foto: entorno,foto,entorno,Reforzar lo que más le interesó,ENVIO_SIMULADO,PENDIENTE
+E08-A,3,2026-12-31 09:00:00,Setter-1,A,Audio: beneficios,audio,beneficios,Explicar qué resolverá en la llamada,ENVIO_SIMULADO,PENDIENTE
+E08-B,3,2026-12-31 09:15:00,Closer-1,B,Audio: beneficios,audio,beneficios,Explicar qué verá en el Zoom,TAREA_MANUAL,PENDIENTE
+E08-C,3,2026-12-31 09:30:00,Closer-2,C,Audio: preguntas frecuentes,audio,preguntas frecuentes,Identificar la objeción principal,ENVIO_SIMULADO,PENDIENTE
+E08-A,4,2027-01-02 09:00:00,Setter-1,A,Video: testimonio,video,testimonio,Generar confianza,ENVIO_SIMULADO,PENDIENTE
+E08-B,4,2027-01-02 09:15:00,Closer-1,B,Video: testimonio,video,testimonio,Generar confianza,TAREA_MANUAL,PENDIENTE
+E08-C,4,2027-01-02 09:30:00,Closer-2,C,Video: testimonio,video,testimonio,Generar confianza para decidir,ENVIO_SIMULADO,PENDIENTE
+E08-A,5,2027-01-04 09:00:00,Setter-1,A,Foto: ubicación,foto,ubicación,Resolver la duda de dónde está el proyecto,ENVIO_SIMULADO,PENDIENTE
+E08-B,5,2027-01-04 09:15:00,Closer-1,B,Foto: ubicación,foto,ubicación,Aportar contexto del proyecto,TAREA_MANUAL,PENDIENTE
+E08-C,5,2027-01-04 09:30:00,Closer-2,C,Foto: ubicación,foto,ubicación,Resolver dudas de ubicación,ENVIO_SIMULADO,PENDIENTE
+E08-A,6,2027-01-07 09:00:00,Setter-1,A,Audio: preguntas frecuentes,audio,preguntas frecuentes,Identificar la principal duda,ENVIO_SIMULADO,PENDIENTE
+E08-B,6,2027-01-07 09:15:00,Closer-1,B,Audio: preguntas frecuentes,audio,preguntas frecuentes,Detectar qué impidió la asistencia,TAREA_MANUAL,PENDIENTE
+E08-C,6,2027-01-07 09:30:00,Closer-2,C,Audio: proceso de separación,audio,proceso de separación,Explicar que el closer confirma las condiciones,ENVIO_SIMULADO,PENDIENTE
+E08-A,7,2027-01-11 09:00:00,Setter-1,A,Video: beneficios,video,beneficios,Proponer reagendar la llamada,ENVIO_SIMULADO,PENDIENTE
+E08-B,7,2027-01-11 09:15:00,Closer-1,B,Video: avance de obra,video,avance de obra,Compartir solo material validado del proyecto,TAREA_MANUAL,PENDIENTE
+E08-C,7,2027-01-11 09:30:00,Closer-2,C,Video: avance de obra,video,avance de obra,Compartir solo material validado del proyecto,ENVIO_SIMULADO,PENDIENTE
+E08-A,8,2027-01-15 09:00:00,Setter-1,A,Foto: entorno,foto,entorno,Mantener presente el proyecto,ENVIO_SIMULADO,PENDIENTE
+E08-B,8,2027-01-15 09:15:00,Closer-1,B,Foto: entorno,foto,entorno,Proponer un nuevo horario de Zoom,TAREA_MANUAL,PENDIENTE
+E08-C,8,2027-01-15 09:30:00,Closer-2,C,Foto: beneficios,foto,beneficios,Retomar la decisión de separar,ENVIO_SIMULADO,PENDIENTE
+E08-A,9,2027-01-20 09:00:00,Setter-1,A,Audio: testimonio,audio,testimonio,Confirmar si sigue interesado,ENVIO_SIMULADO,PENDIENTE
+E08-B,9,2027-01-20 09:15:00,Closer-1,B,Audio: testimonio,audio,testimonio,Confirmar si sigue interesado,TAREA_MANUAL,PENDIENTE
+E08-C,9,2027-01-20 09:30:00,Closer-2,C,Audio: testimonio,audio,testimonio,Confirmar si sigue evaluando,ENVIO_SIMULADO,PENDIENTE
+E08-A,10,2027-01-28 09:00:00,Setter-1,A,Video: despedida,video,despedida,Cerrar el ciclo y dejar abierta la conversación,ENVIO_SIMULADO,PENDIENTE
+E08-B,10,2027-01-28 09:15:00,Closer-1,B,Video: despedida,video,despedida,Cerrar el ciclo y dejar abierta la conversación,TAREA_MANUAL,PENDIENTE
+E08-C,10,2027-01-28 09:30:00,Closer-2,C,Video: despedida,video,despedida,Cerrar el ciclo y dejar abierta la conversación,ENVIO_SIMULADO,PENDIENTE

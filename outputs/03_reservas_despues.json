@@ -1,0 +1,34 @@
+{
+  "agenda": [
+    {
+      "closer": "Closer-1",
+      "inicio": "2026-12-30T10:00:00",
+      "reservado_por": "X01"
+    },
+    {
+      "closer": "Closer-1",
+      "inicio": "2026-12-30T11:00:00",
+      "reservado_por": "X02"
+    }
+  ],
+  "solicitudes": [
+    {
+      "id": 1,
+      "comprador": "X01",
+      "closer": "Closer-1",
+      "horario_solicitado": "2026-12-30T10:00:00",
+      "alternativa": null,
+      "horario_confirmado": "2026-12-30T10:00:00",
+      "estado": "CONFIRMADA"
+    },
+    {
+      "id": 2,
+      "comprador": "X02",
+      "closer": "Closer-1",
+      "horario_solicitado": "2026-12-30T10:00:00",
+      "alternativa": "2026-12-30T11:00:00",
+      "horario_confirmado": "2026-12-30T11:00:00",
+      "estado": "CONFIRMADA"
+    }
+  ]
+}

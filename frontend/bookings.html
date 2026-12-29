@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservas · Altos del Pinar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js"></script>
+</head>
+<body>
+  <nav><a href="index.html">Tablero</a><a href="leads.html">Seguimientos</a><a href="bookings.html">Reservas</a><a href="/docs">API</a></nav>
+  <h1>Reservas</h1>
+  <button id="reto">Ejecutar prueba X01/X02</button>
+  <p id="aviso" role="status"></p>
+  <h2>Agenda</h2><div class="tabla" id="agenda"></div>
+  <h2>Solicitudes</h2><div class="tabla" id="solicitudes"></div>
+  <h2>Nueva solicitud</h2>
+  <form id="nueva">
+    <input name="comprador" required maxlength="80" placeholder="Comprador" aria-label="Comprador">
+    <select name="slot" aria-label="Horario"></select>
+    <button>Solicitar</button>
+  </form>
+  <h2>Antes y después de aceptar</h2><div class="tabla" id="capturas"></div>
+  <h2>Historial</h2><div class="tabla" id="historial"></div>
+  <script>
+    async function cargar() {
+      const [b, h] = await Promise.all([api("/bookings"), api("/bookings/history")]);
+      tabla("agenda", ["Closer", "Horario (Lima)", "Reservado por"],
+        b.agenda.map((a) => [a.closer, fecha(a.inicio), a.reservado_por ?? "Libre"]));
+      tabla("solicitudes", ["ID", "Comprador", "Solicitó", "Alternativa", "Confirmado", "Estado", "Acción"],
+        b.solicitudes.map((s) => [s.id, s.comprador, fecha(s.horario_solicitado), fecha(s.alternativa),
+          fecha(s.horario_confirmado), s.estado,
+          s.estado === "ALTERNATIVA_OFRECIDA" ? boton("Aceptar alternativa", async () =>
+            `Solicitud ${s.id}: ${(await api(`/bookings/${s.id}/accept`, "POST")).estado}`) : "—"]));
+      tabla("capturas", ["Momento", "Solicitud", "Agenda"], h.capturas.map((c) => [c.momento, c.solicitud_id,
+        c.contenido.agenda.map((a) => `${fecha(a.inicio)}: ${a.reservado_por ?? "libre"}`).join(" | ")]));
+      tabla("historial", ["Registrado", "Solicitud", "Actor", "Antes", "Después", "Detalle"],
+        h.cambios.map((c) => [fecha(c.creado_en), c.solicitud_id, c.actor, c.anterior, c.nuevo, c.detalle]));
+      const sel = $("nueva").slot, actual = sel.value;
+      sel.replaceChildren(...b.agenda.map((a) => new Option(`${a.closer} · ${fecha(a.inicio)}`, `${a.closer}|${a.inicio}`)));
+      if (actual) sel.value = actual;
+    }
+    $("reto").onclick = () => ejecutar(async () => (await api("/demo/bookings", "POST")).cumple_esperado
+      ? "Prueba correcta: X01 a las 10:00 y X02 a las 11:00" : "El resultado no coincide: reinicia la demostración");
+    $("nueva").onsubmit = (e) => {
+      e.preventDefault();
+      const f = e.target, [closer, fecha_hora] = f.slot.value.split("|");
+      ejecutar(async () => {
+        const r = await api("/bookings", "POST", { comprador: f.comprador.value, closer, fecha_hora });
+        return `${r.comprador}: ${r.estado}${r.repetida ? " (repetida)" : ""}`;
+      });
+    };
+    iniciar();
+  </script>
+</body>
+</html>

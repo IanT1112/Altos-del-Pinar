@@ -1,0 +1,6 @@
+evento_id,lead,ruta_o_evento,responsable,fecha_hora
+E08-01,E08-A,A,Setter-1,2026-12-29 09:00
+E08-02,E08-B,B,Closer-1,2026-12-29 09:15
+E08-03,E08-C,C,Closer-2,2026-12-29 09:30
+E08-03,E08-C,C,Closer-2,2026-12-29 09:30
+E08-04,E08-D,PAGO_INICIAL,Closer-2,2026-12-29 09:45

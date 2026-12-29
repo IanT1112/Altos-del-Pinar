@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs" targetNamespace="https://altosdelpinar.example/bpmn">
+<collaboration id="colab"><participant id="pool" name="Conflicto de reservas" processRef="proceso"/></collaboration>
+<process id="proceso" isExecutable="false">
+<laneSet id="lanes">
+<lane id="lane0" name="Comprador"><flowNodeRef>pide</flowNodeRef><flowNodeRef>aceptar</flowNodeRef></lane>
+<lane id="lane1" name="Sistema de reservas"><flowNodeRef>registrar</flowNodeRef><flowNodeRef>rep</flowNodeRef><flowNodeRef>finrep</flowNodeRef><flowNodeRef>insertar</flowNodeRef><flowNodeRef>gano</flowNodeRef><flowNodeRef>conf</flowNodeRef><flowNodeRef>buscar</flowNodeRef><flowNodeRef>hay</flowNodeRef><flowNodeRef>sin</flowNodeRef><flowNodeRef>insertar2</flowNodeRef><flowNodeRef>gano2</flowNodeRef><flowNodeRef>conf2</flowNodeRef></lane>
+</laneSet>
+<startEvent id="pide" name="Solicita horario"><outgoing>f0</outgoing><messageEventDefinition id="pide_m"/></startEvent>
+<serviceTask id="registrar" name="Registrar solicitud única"><incoming>f0</incoming><outgoing>f1</outgoing></serviceTask>
+<exclusiveGateway id="rep" name="¿Repetida?"><incoming>f1</incoming><outgoing>f2</outgoing><outgoing>f3</outgoing></exclusiveGateway>
+<endEvent id="finrep" name="Devolver resultado existente"><incoming>f2</incoming></endEvent>
+<serviceTask id="insertar" name="Intentar reserva atómica (UNIQUE)"><incoming>f3</incoming><outgoing>f4</outgoing></serviceTask>
+<exclusiveGateway id="gano" name="¿Obtuvo el horario?"><incoming>f4</incoming><outgoing>f5</outgoing><outgoing>f6</outgoing></exclusiveGateway>
+<endEvent id="conf" name="Reserva confirmada"><incoming>f5</incoming></endEvent>
+<serviceTask id="buscar" name="Buscar siguiente horario libre"><incoming>f6</incoming><incoming>f13</incoming><outgoing>f7</outgoing></serviceTask>
+<exclusiveGateway id="hay" name="¿Hay alternativa?"><incoming>f7</incoming><outgoing>f8</outgoing><outgoing>f9</outgoing></exclusiveGateway>
+<endEvent id="sin" name="Sin disponibilidad"><incoming>f8</incoming></endEvent>
+<userTask id="aceptar" name="Acepta la alternativa"><incoming>f9</incoming><outgoing>f10</outgoing></userTask>
+<serviceTask id="insertar2" name="Guardar estado y reservar alternativa"><incoming>f10</incoming><outgoing>f11</outgoing></serviceTask>
+<exclusiveGateway id="gano2" name="¿Sigue libre?"><incoming>f11</incoming><outgoing>f12</outgoing><outgoing>f13</outgoing></exclusiveGateway>
+<endEvent id="conf2" name="Alternativa confirmada"><incoming>f12</incoming></endEvent>
+<sequenceFlow id="f0" sourceRef="pide" targetRef="registrar"/>
+<sequenceFlow id="f1" sourceRef="registrar" targetRef="rep"/>
+<sequenceFlow id="f2" sourceRef="rep" targetRef="finrep" name="Sí"/>
+<sequenceFlow id="f3" sourceRef="rep" targetRef="insertar" name="No"/>
+<sequenceFlow id="f4" sourceRef="insertar" targetRef="gano"/>
+<sequenceFlow id="f5" sourceRef="gano" targetRef="conf" name="Sí"/>
+<sequenceFlow id="f6" sourceRef="gano" targetRef="buscar" name="No"/>
+<sequenceFlow id="f7" sourceRef="buscar" targetRef="hay"/>
+<sequenceFlow id="f8" sourceRef="hay" targetRef="sin" name="No"/>
+<sequenceFlow id="f9" sourceRef="hay" targetRef="aceptar" name="Sí"/>
+<sequenceFlow id="f10" sourceRef="aceptar" targetRef="insertar2"/>
+<sequenceFlow id="f11" sourceRef="insertar2" targetRef="gano2"/>
+<sequenceFlow id="f12" sourceRef="gano2" targetRef="conf2" name="Sí"/>
+<sequenceFlow id="f13" sourceRef="gano2" targetRef="buscar" name="No"/>
+</process>
+<bpmndi:BPMNDiagram id="diagrama"><bpmndi:BPMNPlane id="plano" bpmnElement="colab">
+<bpmndi:BPMNShape id="pool_di" bpmnElement="pool" isHorizontal="true"><dc:Bounds x="0" y="0" width="1560" height="560"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="lane0_di" bpmnElement="lane0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1530" height="160"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="lane1_di" bpmnElement="lane1" isHorizontal="true"><dc:Bounds x="30" y="160" width="1530" height="400"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pide_di" bpmnElement="pide"><dc:Bounds x="102.0" y="62.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="70" y="34" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="registrar_di" bpmnElement="registrar"><dc:Bounds x="195.0" y="215.0" width="130" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="rep_di" bpmnElement="rep" isMarkerVisible="true"><dc:Bounds x="385.0" y="225.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="302" y="198" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="finrep_di" bpmnElement="finrep"><dc:Bounds x="392.0" y="422.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="360" y="462" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="insertar_di" bpmnElement="insertar"><dc:Bounds x="495.0" y="215.0" width="130" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="gano_di" bpmnElement="gano" isMarkerVisible="true"><dc:Bounds x="695.0" y="225.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="612" y="198" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="conf_di" bpmnElement="conf"><dc:Bounds x="702.0" y="422.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="670" y="462" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="buscar_di" bpmnElement="buscar"><dc:Bounds x="825.0" y="215.0" width="130" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="hay_di" bpmnElement="hay" isMarkerVisible="true"><dc:Bounds x="1025.0" y="225.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="942" y="198" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sin_di" bpmnElement="sin"><dc:Bounds x="1032.0" y="422.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1000" y="462" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="aceptar_di" bpmnElement="aceptar"><dc:Bounds x="1135.0" y="45.0" width="130" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="insertar2_di" bpmnElement="insertar2"><dc:Bounds x="1135.0" y="215.0" width="130" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="gano2_di" bpmnElement="gano2" isMarkerVisible="true"><dc:Bounds x="1335.0" y="225.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1252" y="198" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="conf2_di" bpmnElement="conf2"><dc:Bounds x="1472.0" y="232.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1440" y="272" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="f0_di" bpmnElement="f0"><di:waypoint x="120" y="98.0"/><di:waypoint x="120" y="250"/><di:waypoint x="195.0" y="250"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f1_di" bpmnElement="f1"><di:waypoint x="325.0" y="250"/><di:waypoint x="385.0" y="250"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f2_di" bpmnElement="f2"><di:waypoint x="410" y="275.0"/><di:waypoint x="410" y="422.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f3_di" bpmnElement="f3"><di:waypoint x="435.0" y="250"/><di:waypoint x="495.0" y="250"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f4_di" bpmnElement="f4"><di:waypoint x="625.0" y="250"/><di:waypoint x="695.0" y="250"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f5_di" bpmnElement="f5"><di:waypoint x="720" y="275.0"/><di:waypoint x="720" y="422.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f6_di" bpmnElement="f6"><di:waypoint x="745.0" y="250"/><di:waypoint x="825.0" y="250"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f7_di" bpmnElement="f7"><di:waypoint x="955.0" y="250"/><di:waypoint x="1025.0" y="250"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f8_di" bpmnElement="f8"><di:waypoint x="1050" y="275.0"/><di:waypoint x="1050" y="422.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f9_di" bpmnElement="f9"><di:waypoint x="1050" y="225.0"/><di:waypoint x="1050" y="80"/><di:waypoint x="1135.0" y="80"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f10_di" bpmnElement="f10"><di:waypoint x="1200" y="115.0"/><di:waypoint x="1200" y="215.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f11_di" bpmnElement="f11"><di:waypoint x="1265.0" y="250"/><di:waypoint x="1335.0" y="250"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f12_di" bpmnElement="f12"><di:waypoint x="1385.0" y="250"/><di:waypoint x="1472.0" y="250"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f13_di" bpmnElement="f13"><di:waypoint x="1360" y="275.0"/><di:waypoint x="1360" y="520"/><di:waypoint x="890" y="520"/><di:waypoint x="890" y="285.0"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>

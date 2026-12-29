@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seguimientos · Altos del Pinar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js"></script>
+</head>
+<body>
+  <nav><a href="index.html">Tablero</a><a href="leads.html">Seguimientos</a><a href="bookings.html">Reservas</a><a href="/docs">API</a></nav>
+  <h1>Seguimientos</h1>
+  <label>Oportunidad <select id="filtro"><option value="">Todas</option></select></label>
+  <p id="aviso" role="status"></p>
+  <div class="tabla" id="pasos"></div>
+  <h2>Historial de eventos</h2><div class="tabla" id="eventos"></div>
+  <script>
+    async function cargar() {
+      const [opps, eventos] = await Promise.all([api("/opportunities"), api("/events/history")]);
+      const f = $("filtro"), actual = f.value;
+      f.replaceChildren(new Option("Todas", ""), ...opps.map((o) => new Option(`${o.lead} · ${o.ruta ?? o.estado}`, o.id)));
+      f.value = actual;
+      const leads = Object.fromEntries(opps.map((o) => [o.id, o]));
+      const pasos = await api("/followups" + (f.value ? `?oportunidad_id=${f.value}` : ""));
+      const cambiar = (p, estado) => boton(estado === "APROBADO" ? "Aprobar" : "Simular envío", async () => {
+        await api(`/followups/${p.id}/status`, "PATCH", { estado, actor: p.responsable });
+        return `Paso ${p.numero} de ${leads[p.oportunidad_id].lead}: ${estado}`;
+      });
+      const accion = (p) => {
+        if (leads[p.oportunidad_id]?.estado !== "ACTIVA" || !["PENDIENTE", "APROBADO"].includes(p.estado)) return "—";
+        return cambiar(p, p.tipo_accion === "TAREA_MANUAL" && p.estado === "PENDIENTE" ? "APROBADO" : "ENVIADO");
+      };
+      tabla("pasos", ["Lead", "Ruta", "Paso", "Fecha (Lima)", "Responsable", "Material", "Objetivo", "Tipo", "Estado", "Acción"],
+        pasos.map((p) => [leads[p.oportunidad_id]?.lead, p.ruta, p.numero, fecha(p.programado_para), p.responsable,
+          p.material, p.objetivo, p.tipo_accion, p.estado, accion(p)]));
+      tabla("eventos", ["Registrado", "Evento", "Resultado", "Detalle"],
+        eventos.map((e) => [fecha(e.creado_en), e.evento_id, e.resultado, e.detalle]));
+    }
+    $("filtro").onchange = () => ejecutar(async () => " ");
+    iniciar();
+  </script>
+</body>
+</html>

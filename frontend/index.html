@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablero comercial · Altos del Pinar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js"></script>
+</head>
+<body>
+  <nav><a href="index.html">Tablero</a><a href="leads.html">Seguimientos</a><a href="bookings.html">Reservas</a><a href="/docs">API</a></nav>
+  <h1>Tablero comercial</h1>
+  <button id="importar">Importar data/events.csv</button>
+  <button id="vencidos">Simular envíos vencidos (A y C)</button>
+  <button id="reiniciar">Reiniciar demostración</button>
+  <p id="aviso" role="status"></p>
+  <div class="kpis" id="kpis"></div>
+  <h2>Próxima tarea por responsable</h2><div class="tabla" id="proximas"></div>
+  <h2>Oportunidades</h2><div class="tabla" id="oportunidades"></div>
+  <h2>Resultado de la prueba X01/X02</h2><div class="tabla" id="reto"></div>
+  <h2>Asistente</h2>
+  <form id="consulta">
+    <input name="pregunta" required minlength="3" maxlength="1000" placeholder="¿Qué material uso si no asistió al Zoom?" aria-label="Pregunta">
+    <select name="modo" aria-label="Modo"><option value="rag">RAG</option><option value="agente">Agente</option></select>
+    <select name="oportunidad" aria-label="Oportunidad"><option value="">Sin oportunidad</option></select>
+    <button>Consultar</button>
+  </form>
+  <pre id="respuesta" hidden></pre>
+  <script>
+    const NOMBRES = { oportunidades_activas: "Oportunidades activas", oportunidades_pagadas: "Oportunidades pagadas",
+      acciones_pendientes: "Acciones pendientes", envios_simulados: "Envíos simulados",
+      duplicados_descartados: "Duplicados descartados" };
+
+    async function cargar() {
+      const d = await api("/dashboard");
+      $("kpis").replaceChildren(...Object.entries(d.indicadores).map(([k, v]) => {
+        const div = Object.assign(document.createElement("div"), { className: "kpi" });
+        div.append(Object.assign(document.createElement("b"), { textContent: v }), NOMBRES[k]);
+        return div;
+      }));
+      tabla("proximas", ["Responsable", "Lead", "Paso", "Fecha (Lima)", "Material", "Objetivo", "Acción", "Estado"],
+        Object.entries(d.proxima_tarea_por_responsable).map(([r, p]) =>
+          [r, p.lead, p.numero, fecha(p.fecha), p.material, p.objetivo, p.tipo_accion, p.estado]));
+      tabla("oportunidades", ["Lead", "Ruta", "Estado", "Responsable", "Pasos por estado", "Próximo paso"],
+        d.oportunidades.map((o) => [o.lead, o.ruta, o.estado, o.responsable,
+          Object.entries(o.pasos).map(([e, n]) => `${e}: ${n}`).join(", ") || "Sin seguimiento",
+          o.proximo && `#${o.proximo.numero} · ${fecha(o.proximo.fecha)}`]));
+      tabla("reto", ["Comprador", "Solicitó", "Alternativa", "Confirmado", "Estado"],
+        d.solicitudes.filter((s) => ["X01", "X02"].includes(s.comprador)).map((s) =>
+          [s.comprador, fecha(s.horario_solicitado), fecha(s.alternativa), fecha(s.horario_confirmado), s.estado]));
+      const sel = $("consulta").oportunidad, actual = sel.value;
+      sel.replaceChildren(new Option("Sin oportunidad", ""),
+        ...d.oportunidades.map((o) => new Option(`${o.lead} (${o.ruta ?? o.estado})`, o.id)));
+      sel.value = actual;
+    }
+    $("importar").onclick = () => ejecutar(async () => {
+      const r = await api("/events/import", "POST");
+      return "Importación: " + Object.entries(r.resumen).map(([k, v]) => `${k} ${v}`).join(", ");
+    });
+    $("vencidos").onclick = () => ejecutar(async () =>
+      `Envíos simulados: ${(await api("/followups/run-due", "POST")).length}`);
+    $("reiniciar").onclick = () => confirm("Se borrarán todos los datos de la demostración. ¿Continuar?") &&
+      ejecutar(async () => { await api("/demo/reset", "POST"); return "Demostración reiniciada"; });
+    $("consulta").onsubmit = async (e) => {
+      e.preventDefault();
+      const f = e.target, salida = $("respuesta");
+      salida.hidden = false; salida.textContent = "Consultando…";
+      try {
+        const r = await api("/assistant", "POST", { pregunta: f.pregunta.value, modo: f.modo.value,
+          oportunidad_id: f.oportunidad.value ? Number(f.oportunidad.value) : null });
+        const rec = r.recomendacion;
+        salida.textContent = [r.respuesta,
+          rec?.material && `MATERIAL SUGERIDO\n${rec.material}`,
+          rec?.objetivo && `OBJETIVO DEL CONTACTO\n${rec.objetivo}`,
+          r.requiere_validacion.length && `REQUIERE VALIDACIÓN: ${r.requiere_validacion.join(", ")}`,
+          `FUENTES: ${r.fuentes.map((x) => `${x.id} (${x.puntaje})`).join(", ") || "ninguna"}`,
+          r.herramientas.length && `HERRAMIENTAS: ${r.herramientas.map((x) => x.nombre).join(", ")}`,
+          `Modo: ${r.modo} · Generación: ${r.generacion}`].filter(Boolean).join("\n\n");
+      } catch (err) { salida.textContent = err.message; }
+    };
+    iniciar();
+  </script>
+</body>
+</html>

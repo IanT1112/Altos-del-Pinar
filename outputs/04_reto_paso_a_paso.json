@@ -1,0 +1,53 @@
+[
+  {
+    "paso": "X01 solicita 10:00",
+    "resultado": {
+      "id": 1,
+      "comprador": "X01",
+      "closer": "Closer-1",
+      "horario_solicitado": "2026-12-30T10:00:00",
+      "alternativa": null,
+      "horario_confirmado": "2026-12-30T10:00:00",
+      "estado": "CONFIRMADA",
+      "repetida": false
+    }
+  },
+  {
+    "paso": "X02 solicita 10:00",
+    "resultado": {
+      "id": 2,
+      "comprador": "X02",
+      "closer": "Closer-1",
+      "horario_solicitado": "2026-12-30T10:00:00",
+      "alternativa": "2026-12-30T11:00:00",
+      "horario_confirmado": null,
+      "estado": "ALTERNATIVA_OFRECIDA",
+      "repetida": false
+    }
+  },
+  {
+    "paso": "X02 repite la solicitud",
+    "resultado": {
+      "id": 2,
+      "comprador": "X02",
+      "closer": "Closer-1",
+      "horario_solicitado": "2026-12-30T10:00:00",
+      "alternativa": "2026-12-30T11:00:00",
+      "horario_confirmado": null,
+      "estado": "ALTERNATIVA_OFRECIDA",
+      "repetida": true
+    }
+  },
+  {
+    "paso": "X02 acepta 11:00",
+    "resultado": {
+      "id": 2,
+      "comprador": "X02",
+      "closer": "Closer-1",
+      "horario_solicitado": "2026-12-30T10:00:00",
+      "alternativa": "2026-12-30T11:00:00",
+      "horario_confirmado": "2026-12-30T11:00:00",
+      "estado": "CONFIRMADA"
+    }
+  }
+]

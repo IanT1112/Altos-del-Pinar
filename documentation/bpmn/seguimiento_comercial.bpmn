@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs" targetNamespace="https://altosdelpinar.example/bpmn">
+<collaboration id="colab"><participant id="pool" name="Seguimiento comercial" processRef="proceso"/></collaboration>
+<process id="proceso" isExecutable="false">
+<laneSet id="lanes">
+<lane id="lane0" name="Sistema"><flowNodeRef>inicio</flowNodeRef><flowNodeRef>nuevo</flowNodeRef><flowNodeRef>dup</flowNodeRef><flowNodeRef>pago</flowNodeRef><flowNodeRef>detener</flowNodeRef><flowNodeRef>finpago</flowNodeRef><flowNodeRef>plan</flowNodeRef><flowNodeRef>espera</flowNodeRef><flowNodeRef>activa</flowNodeRef><flowNodeRef>finact</flowNodeRef><flowNodeRef>ruta</flowNodeRef><flowNodeRef>enviar</flowNodeRef><flowNodeRef>mas</flowNodeRef><flowNodeRef>fin</flowNodeRef></lane>
+<lane id="lane1" name="Setter / Closer"><flowNodeRef>revisar</flowNodeRef><flowNodeRef>enviarb</flowNodeRef></lane>
+</laneSet>
+<startEvent id="inicio" name="Evento recibido"><outgoing>f0</outgoing><messageEventDefinition id="inicio_m"/></startEvent>
+<exclusiveGateway id="nuevo" name="¿evento_id nuevo?"><incoming>f0</incoming><outgoing>f1</outgoing><outgoing>f2</outgoing></exclusiveGateway>
+<endEvent id="dup" name="Registrar duplicado"><incoming>f1</incoming></endEvent>
+<exclusiveGateway id="pago" name="¿PAGO_INICIAL?"><incoming>f2</incoming><outgoing>f3</outgoing><outgoing>f5</outgoing></exclusiveGateway>
+<serviceTask id="detener" name="Marcar pagada y detener pasos"><incoming>f3</incoming><outgoing>f4</outgoing></serviceTask>
+<endEvent id="finpago" name="Cierre por pago"><incoming>f4</incoming></endEvent>
+<serviceTask id="plan" name="Crear plan de 10 pasos (A, B o C)"><incoming>f5</incoming><outgoing>f6</outgoing></serviceTask>
+<intermediateCatchEvent id="espera" name="Fecha del paso"><incoming>f6</incoming><incoming>f16</incoming><outgoing>f7</outgoing><timerEventDefinition id="espera_t"/></intermediateCatchEvent>
+<exclusiveGateway id="activa" name="¿Sigue activa?"><incoming>f7</incoming><outgoing>f8</outgoing><outgoing>f9</outgoing></exclusiveGateway>
+<endEvent id="finact" name="Detenida por pago"><incoming>f8</incoming></endEvent>
+<exclusiveGateway id="ruta" name="¿Ruta B?"><incoming>f9</incoming><outgoing>f10</outgoing><outgoing>f12</outgoing></exclusiveGateway>
+<userTask id="revisar" name="Closer revisa y aprueba material"><incoming>f10</incoming><outgoing>f11</outgoing></userTask>
+<userTask id="enviarb" name="Closer envía (simulado)"><incoming>f11</incoming><outgoing>f14</outgoing></userTask>
+<serviceTask id="enviar" name="Simular envío (A y C)"><incoming>f12</incoming><outgoing>f13</outgoing></serviceTask>
+<exclusiveGateway id="mas" name="¿Quedan pasos?"><incoming>f13</incoming><incoming>f14</incoming><outgoing>f15</outgoing><outgoing>f16</outgoing></exclusiveGateway>
+<endEvent id="fin" name="Fin del ciclo"><incoming>f15</incoming></endEvent>
+<sequenceFlow id="f0" sourceRef="inicio" targetRef="nuevo"/>
+<sequenceFlow id="f1" sourceRef="nuevo" targetRef="dup" name="No"/>
+<sequenceFlow id="f2" sourceRef="nuevo" targetRef="pago" name="Sí"/>
+<sequenceFlow id="f3" sourceRef="pago" targetRef="detener" name="Sí"/>
+<sequenceFlow id="f4" sourceRef="detener" targetRef="finpago"/>
+<sequenceFlow id="f5" sourceRef="pago" targetRef="plan" name="No"/>
+<sequenceFlow id="f6" sourceRef="plan" targetRef="espera"/>
+<sequenceFlow id="f7" sourceRef="espera" targetRef="activa"/>
+<sequenceFlow id="f8" sourceRef="activa" targetRef="finact" name="No"/>
+<sequenceFlow id="f9" sourceRef="activa" targetRef="ruta" name="Sí"/>
+<sequenceFlow id="f10" sourceRef="ruta" targetRef="revisar" name="Sí"/>
+<sequenceFlow id="f11" sourceRef="revisar" targetRef="enviarb"/>
+<sequenceFlow id="f12" sourceRef="ruta" targetRef="enviar" name="No"/>
+<sequenceFlow id="f13" sourceRef="enviar" targetRef="mas"/>
+<sequenceFlow id="f14" sourceRef="enviarb" targetRef="mas"/>
+<sequenceFlow id="f15" sourceRef="mas" targetRef="fin" name="No"/>
+<sequenceFlow id="f16" sourceRef="mas" targetRef="espera" name="Sí"/>
+</process>
+<bpmndi:BPMNDiagram id="diagrama"><bpmndi:BPMNPlane id="plano" bpmnElement="colab">
+<bpmndi:BPMNShape id="pool_di" bpmnElement="pool" isHorizontal="true"><dc:Bounds x="0" y="0" width="1530" height="500"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="lane0_di" bpmnElement="lane0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1500" height="330"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="lane1_di" bpmnElement="lane1" isHorizontal="true"><dc:Bounds x="30" y="330" width="1500" height="170"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="inicio_di" bpmnElement="inicio"><dc:Bounds x="102.0" y="92.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="70" y="64" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="nuevo_di" bpmnElement="nuevo" isMarkerVisible="true"><dc:Bounds x="205.0" y="85.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="122" y="58" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="dup_di" bpmnElement="dup"><dc:Bounds x="212.0" y="242.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="180" y="282" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pago_di" bpmnElement="pago" isMarkerVisible="true"><dc:Bounds x="335.0" y="85.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="252" y="58" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="detener_di" bpmnElement="detener"><dc:Bounds x="435.0" y="225.0" width="130" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="finpago_di" bpmnElement="finpago"><dc:Bounds x="642.0" y="242.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="610" y="282" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="plan_di" bpmnElement="plan"><dc:Bounds x="435.0" y="75.0" width="130" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="espera_di" bpmnElement="espera"><dc:Bounds x="642.0" y="92.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="610" y="132" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="activa_di" bpmnElement="activa" isMarkerVisible="true"><dc:Bounds x="765.0" y="85.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="682" y="58" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="finact_di" bpmnElement="finact"><dc:Bounds x="772.0" y="242.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="740" y="282" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="ruta_di" bpmnElement="ruta" isMarkerVisible="true"><dc:Bounds x="905.0" y="85.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="822" y="58" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="revisar_di" bpmnElement="revisar"><dc:Bounds x="865.0" y="380.0" width="130" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="enviarb_di" bpmnElement="enviarb"><dc:Bounds x="1055.0" y="380.0" width="130" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="enviar_di" bpmnElement="enviar"><dc:Bounds x="1055.0" y="75.0" width="130" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="mas_di" bpmnElement="mas" isMarkerVisible="true"><dc:Bounds x="1275.0" y="85.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1192" y="58" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="fin_di" bpmnElement="fin"><dc:Bounds x="1442.0" y="92.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1410" y="132" width="100" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="f0_di" bpmnElement="f0"><di:waypoint x="138.0" y="110"/><di:waypoint x="205.0" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f1_di" bpmnElement="f1"><di:waypoint x="230" y="135.0"/><di:waypoint x="230" y="242.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f2_di" bpmnElement="f2"><di:waypoint x="255.0" y="110"/><di:waypoint x="335.0" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f3_di" bpmnElement="f3"><di:waypoint x="360" y="135.0"/><di:waypoint x="360" y="260"/><di:waypoint x="435.0" y="260"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f4_di" bpmnElement="f4"><di:waypoint x="565.0" y="260"/><di:waypoint x="642.0" y="260"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f5_di" bpmnElement="f5"><di:waypoint x="385.0" y="110"/><di:waypoint x="435.0" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f6_di" bpmnElement="f6"><di:waypoint x="565.0" y="110"/><di:waypoint x="642.0" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f7_di" bpmnElement="f7"><di:waypoint x="678.0" y="110"/><di:waypoint x="765.0" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f8_di" bpmnElement="f8"><di:waypoint x="790" y="135.0"/><di:waypoint x="790" y="242.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f9_di" bpmnElement="f9"><di:waypoint x="815.0" y="110"/><di:waypoint x="905.0" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f10_di" bpmnElement="f10"><di:waypoint x="930" y="135.0"/><di:waypoint x="930" y="380.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f11_di" bpmnElement="f11"><di:waypoint x="995.0" y="415"/><di:waypoint x="1055.0" y="415"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f12_di" bpmnElement="f12"><di:waypoint x="955.0" y="110"/><di:waypoint x="1055.0" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f13_di" bpmnElement="f13"><di:waypoint x="1185.0" y="110"/><di:waypoint x="1275.0" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f14_di" bpmnElement="f14"><di:waypoint x="1185.0" y="415"/><di:waypoint x="1300" y="415"/><di:waypoint x="1300" y="135.0"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f15_di" bpmnElement="f15"><di:waypoint x="1325.0" y="110"/><di:waypoint x="1442.0" y="110"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f16_di" bpmnElement="f16"><di:waypoint x="1300" y="85.0"/><di:waypoint x="1300" y="35"/><di:waypoint x="660" y="35"/><di:waypoint x="660" y="92.0"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>
